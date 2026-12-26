@@ -20,7 +20,7 @@ from serve import server  # noqa: E402
 SITE = Path(os.environ.get("SRC", Path(__file__).resolve().parent.parent)) / "_site"
 PAGES = ["/" + str(p.parent.relative_to(SITE)).strip(".") for p in sorted(SITE.rglob("index.html"))]
 WIDTHS = [320, 375, 768, 1280, 1920]
-VIDEOS = ["ankim", "inkline", "calit", "pocket-time-buddy"]
+VIDEOS = ["ankim", "inkline", "calit", "pocket-time-buddy", "kmwazi"]
 
 # Every visible text whose contrast with the colour behind it is below 4.5:1. Artwork is skipped.
 LOW_CONTRAST = """() => {
