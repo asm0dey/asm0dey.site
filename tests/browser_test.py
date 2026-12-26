@@ -171,6 +171,20 @@ class FourProjects(Browser):
         page.mouse.up()
         self.assertGreater(int(days.inner_text().split()[0]), 35)
 
+    def test_kurt_knits_a_seventh_of_a_stripe_each_day(self):
+        page = self.show("/projects/ankim/")
+        # days: (stripes begun, sevenths of the newest one)
+        for days, (stripes, sevenths) in {1: (1, 1), 5: (1, 5), 7: (1, 7), 8: (2, 1), 30: (5, 2), 60: (9, 4)}.items():
+            with self.subTest(days=days):
+                page.locator("#days").fill(str(days))
+                wool = page.locator('.kurt rect[fill="#FFD23F"]').evaluate_all(
+                    "all => all.map(e => [e.y, e.height].map(v => v.baseVal.value))")
+                self.assertEqual(len(wool), stripes)
+                self.assertTrue(all(height == 46 for _, height in wool[:-1]))
+                y, height = wool[-1]
+                self.assertAlmostEqual(height, 46 * sevenths / 7, 2)
+                self.assertAlmostEqual(y + height, 88 + 46, 2, "knitted from the bottom up")
+
     def test_kurt_slider_by_touch(self):
         page = self.show("/projects/ankim/", 375, has_touch=True, is_mobile=True)
         page.locator("#days").scroll_into_view_if_needed()
