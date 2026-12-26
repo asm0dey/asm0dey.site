@@ -9,6 +9,9 @@ SITE = Path(__file__).resolve().parent.parent / "_site"
 
 
 class Handler(SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
     def do_GET(self):
         wanted = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
         path = Path(self.translate_path(self.path))
