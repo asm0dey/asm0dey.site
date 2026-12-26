@@ -188,6 +188,7 @@ class FourProjects(Browser):
         page.keyboard.press("Home")
         self.assertEqual(days.inner_text(), "1 day")
         self.assertLess(self.sweater(page), middle)
+        slider.scroll_into_view_if_needed()
         box = slider.bounding_box()
         page.mouse.move(box["x"] + 10, box["y"] + 22)
         page.mouse.down()

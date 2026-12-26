@@ -166,6 +166,10 @@ class Built(unittest.TestCase):
             with self.subTest(project=project["slug"]):
                 videos = [e[1] for e in page(f"/projects/{project['slug']}/").all("video")]
                 self.assertEqual(len(videos), 1 if project["video"] else 0)
+                if videos:
+                    after_header = [e for e in page(f"/projects/{project['slug']}/").elements
+                                    if e[0] in ("video", "input", "h2")]
+                    self.assertEqual(after_header[0][0], "video", "the video comes first")
                 for video in videos:
                     self.assertIn("controls", video)
                     self.assertNotIn("autoplay", video)
