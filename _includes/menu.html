@@ -1,0 +1,6 @@
+<nav class="menu" aria-label="Main">
+  <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>Home</a>
+  <a href="/projects/"{% if page.url == "/projects/" %} aria-current="page"{% elsif page.collection == "projects" %} aria-current="true"{% endif %}>Projects</a>
+  <a href="https://sessionize.com/asm0dey/#sessions">Talks</a>
+  <a href="https://cal.asm0dey.site/asm0dey">Talk to me</a>
+</nav>

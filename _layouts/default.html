@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.collection == "projects" %}{{ page.name | escape }} – {% elsif page.title %}{{ page.title | escape }} – {% endif %}{{ site.title }}</title>
+<link rel="icon" href="/assets/img/me.webp">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+{% if page.collection == "projects" %}<body class="{{ page.theme | default: 'std' }}"{% unless page.theme %} style="--c:{{ page.colour }}"{% endunless %}>
+{% else %}<body>
+{% endif %}{% include menu.html %}
+{{ content }}
+</body>
+</html>

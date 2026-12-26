@@ -1,0 +1,17 @@
+[tasks.build]
+description = "Build _site the way GitHub Pages does"
+run = '''
+docker run --rm -u "$(id -u):$(id -g)" -e HOME=/tmp -v "${SRC:-$PWD}:/work" \
+  -e GITHUB_WORKSPACE=/work -e INPUT_SOURCE=. -e INPUT_DESTINATION=_site -e GITHUB_REPOSITORY=asm0dey/asm0dey.site \
+  ghcr.io/actions/jekyll-build-pages:v1.0.13@sha256:6791ebfd912185ed59bfb5fb102664fa872496b79f87ff8b9cfba292a7345041
+'''
+
+[tasks.serve]
+description = "Build, then show the site at http://localhost:4000"
+depends = ["build"]
+run = "python3 -I tests/serve.py 4000"
+
+[tasks.test]
+description = "Build, then check the built files"
+depends = ["build"]
+run = "python3 -I tests/static_test.py"
