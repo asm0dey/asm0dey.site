@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.12"
-# dependencies = ["playwright==1.57.0"]
+# dependencies = ["playwright==1.66.1"]
 # ///
 """Checks in Chromium on the built files in _site/. Run with: mise run test"""
 import os
