@@ -11,6 +11,7 @@ see: Meet Kurt
 button: {text: Get it for Android, url: "https://github.com/asm0dey/ankim/releases/latest"}
 repo: ankim
 kurt: true
+video: {file: ankim.mp4, poster: ankim.webp, label: Ankim in 38 seconds}
 facts:
   - title: Bring your Anki decks
     text: Ankim opens them as they are. Pick, type and hear words, fill gaps, or simply flip cards.

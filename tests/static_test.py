@@ -172,6 +172,10 @@ class Built(unittest.TestCase):
                     self.assertEqual(video["preload"], "none")
                     self.assertTrue(video["poster"] and video["aria-label"])
 
+    def test_videos_are_not_lfs_placeholders(self):
+        for file in SITE.rglob("*.mp4"):
+            self.assertEqual(file.read_bytes()[4:8], b"ftyp", f"{file.name}: run git lfs pull")
+
     def test_shared_links(self):
         seen = set()
         for p in pages():

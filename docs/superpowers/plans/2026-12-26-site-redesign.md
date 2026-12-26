@@ -4,7 +4,7 @@
 
 **Goal:** Replace the links page with a home page, a Projects page and one page per project, made from one file per project.
 
-**Architecture:** Jekyll collection `_projects`, built by GitHub Pages from `main` as today. Two layouts share one menu. One stylesheet; small scripts for Kurt and the clocks only.
+**Architecture:** Jekyll collection `_projects`, built by GitHub Pages from `main` as today. (Since then: videos are in Git LFS, so `.github/workflows/pages.yml` builds and publishes the site.) Two layouts share one menu. One stylesheet; small scripts for Kurt and the clocks only.
 
 **Tech Stack:** Jekyll 3.10 and Liquid 4.0.4 (GitHub Pages' versions), plain CSS and JavaScript. Tests: Python standard library, and Playwright through `uv` with the installed Chromium.
 

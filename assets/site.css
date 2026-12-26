@@ -115,6 +115,7 @@ a{color:inherit;text-underline-offset:4px}
 /* project page */
 .source{margin-top:10px}
 .media{margin-bottom:clamp(28px,4vw,48px)}
+.kurt+.media{margin-top:clamp(28px,4vw,48px)}
 video{width:100%;aspect-ratio:16/9;border-radius:14px;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 27%,transparent);background:#0003}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:32px 48px;padding-block:clamp(32px,5vw,64px)}
 .facts h2{font-size:25px;line-height:1.2;margin-bottom:6px}

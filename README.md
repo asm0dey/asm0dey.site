@@ -1,10 +1,10 @@
 # asm0dey.site
 
-My home page: who I am, how to reach me, and a page for each of my projects. GitHub Pages builds it with Jekyll and publishes every push to `main`.
+My home page: who I am, how to reach me, and a page for each of my projects. GitHub Actions builds it with Jekyll and publishes every push to `main` to GitHub Pages.
 
 ## Work on it
 
-You need [mise](https://mise.jdx.dev) and Docker. The tests also use uv and Chromium at `/usr/bin/chromium`.
+You need [mise](https://mise.jdx.dev), Docker and [Git LFS](https://git-lfs.com), which holds the videos. The tests also use uv and Chromium at `/usr/bin/chromium`.
 
 - `mise run serve` builds the site and shows it at <http://localhost:4000>
 - `mise run test` builds it and checks the pages, in Chromium too
