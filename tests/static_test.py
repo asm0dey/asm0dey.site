@@ -1,4 +1,5 @@
 """Checks on the built files in _site/. Run with: mise run test"""
+import os
 import re
 import unittest
 from html.parser import HTMLParser
@@ -6,7 +7,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = ROOT / "_site"
+SRC = Path(os.environ.get("SRC", ROOT))
+SITE = SRC / "_site"
 VOID = {"img", "input", "link", "meta", "br", "hr", "source"}
 FEATURED = ["ankim", "inkline", "calit", "pocket-time-buddy"]
 
@@ -73,7 +75,7 @@ class Built(unittest.TestCase):
         home = page("/")
         cards = [e[1]["href"] for e in home.all("a") if re.fullmatch(r"/projects/.+/", e[1]["href"])]
         self.assertEqual(cards, [f"/projects/{s}/" for s in FEATURED])
-        count = len(list((ROOT / "_projects").glob("*.md")))
+        count = len(list((SRC / "_projects").glob("*.md")))
         links = [clean(e[2]) for e in home.all("a", href="/projects/")]
         self.assertIn(f"All {count} projects", links)
 
@@ -117,6 +119,82 @@ class Built(unittest.TestCase):
         for name in ("CNAME", "image.jpg"):
             self.assertTrue((SITE / name).exists(), name)
 
+    def test_project_page(self):
+        repos = dict(zip(FEATURED, ["ankim", "inkline", "calit", "pocket-time-buddy"]))
+        names = dict(zip(FEATURED, ["Ankim", "Inkline", "Calit", "Pocket Time Buddy"]))
+        buttons = {"ankim": "https://github.com/asm0dey/ankim/releases/latest",
+                   "inkline": "https://github.com/asm0dey/inkline/releases/latest",
+                   "calit": "https://asm0dey.github.io/calit/",
+                   "pocket-time-buddy": "https://time.asm0dey.site"}
+        for slug in FEATURED:
+            with self.subTest(project=slug):
+                p = page(f"/projects/{slug}/")
+                self.assertEqual([clean(e[2]) for e in p.all("h1")], [names[slug]])
+                self.assertEqual([e[1]["href"] for e in p.all("a", class_="btn")], [buttons[slug]])
+                self.assertTrue(p.all("a", href=f"https://github.com/asm0dey/{repos[slug]}"))
+                self.assertEqual(len(p.all("h2")), 3)
+
+    def test_videos(self):
+        self.assertEqual(page("/projects/ankim/").all("video"), [])
+        for slug in FEATURED[1:]:
+            with self.subTest(project=slug):
+                [[_, video, _]] = page(f"/projects/{slug}/").all("video")
+                self.assertIn("controls", video)
+                self.assertNotIn("autoplay", video)
+                self.assertEqual(video["preload"], "none")
+                self.assertTrue(video["poster"] and video["aria-label"])
+
+    def test_standard_colour_contrast(self):
+        def light(channel):
+            c = int(channel, 16) / 255
+            return c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4
+        for file in sorted((SRC / "_projects").glob("*.md")):
+            text = file.read_text()
+            if re.search(r"^theme:", text, re.M):
+                continue
+            colour = re.search(r'^colour: "#([0-9A-Fa-f]{6})"', text, re.M)
+            self.assertTrue(colour, f"{file.name} needs a theme or a colour like \"#0E121B\"")
+            r, g, b = (light(colour[1][i:i + 2]) for i in (0, 2, 4))
+            contrast = 1.05 / (0.2126 * r + 0.7152 * g + 0.0722 * b + 0.05)
+            self.assertGreaterEqual(contrast, 4.5, f"{file.name}: too light for white text")
+
+
+class FourProjects(unittest.TestCase):
+    """The site as it is now."""
+
+    def test_projects_page(self):
+        p = page("/projects/")
+        self.assertEqual([clean(e[2]) for e in p.all("h2")],
+                         ["Ankim", "Inkline", "Calit", "Pocket Time Buddy"])
+
+    def test_next(self):
+        for slug, after in zip(FEATURED, FEATURED[1:] + FEATURED[:1]):
+            [link] = [e for e in page(f"/projects/{slug}/").all("a") if e[2].startswith("Next:")]
+            self.assertEqual(link[1]["href"], f"/projects/{after}/")
+
+
+class FifthProject(unittest.TestCase):
+    """A copy of the site with tests/fixtures/plain.md added. Run with: mise run test-growth"""
+    name = 'Fish & "Chips" <3'
+
+    def test_listed_under_more(self):
+        p = page("/projects/")
+        self.assertEqual(clean(p.all("h2")[-1][2]), "More projects")
+        [line] = p.all("a", href="/projects/plain/")
+        self.assertIn(self.name, clean(line[2]))
+
+    def test_home_still_has_four_cards(self):
+        home = page("/")
+        self.assertEqual(len([e for e in home.all("h3")]), 4)
+        self.assertIn("All 5 projects", home.text)
+
+    def test_page_without_video_or_picture(self):
+        p = page("/projects/plain/")
+        self.assertEqual(clean(p.all("h1")[0][2]), self.name)
+        self.assertEqual(p.all("video") + p.all("img"), [])
+        self.assertIn("Next: Ankim", p.text)
+
 
 if __name__ == "__main__":
-    unittest.main()
+    growth = "SRC" in os.environ
+    unittest.main(defaultTest=["Built", "FifthProject" if growth else "FourProjects"])
