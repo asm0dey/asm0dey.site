@@ -133,6 +133,30 @@ class Browser(unittest.TestCase):
         self.assertEqual(len(set(places)), links - 2, "the three contact buttons share one left edge")
         self.assertEqual([y for y, _ in places], sorted(y for y, _ in places))
 
+    def test_focus_ring_stands_out(self):
+        for address in PAGES:
+            page = self.show(address)
+            page.keyboard.press("Tab")
+            with self.subTest(page=address):
+                self.assertEqual(page.evaluate("""() => {
+                    const rgba = c => { const x = document.createElement('canvas').getContext('2d'); x.fillStyle = c; x.fillRect(0, 0, 1, 1); return [...x.getImageData(0, 0, 1, 1).data] }
+                    const light = c => { const [r, g, b] = c.map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4); return .2126 * r + .7152 * g + .0722 * b }
+                    return [...document.querySelectorAll('a, input, video')].filter(e => e.tabIndex >= 0 && e.checkVisibility()).flatMap(e => {
+                        e.focus()
+                        const ring = rgba(getComputedStyle(e).outlineColor)
+                        let b = e.parentElement; while (b && rgba(getComputedStyle(b).backgroundColor)[3] < 255) b = b.parentElement
+                        const x = light(ring), y = light(b ? rgba(getComputedStyle(b).backgroundColor) : [255, 255, 255, 255])
+                        const ratio = ring[3] < 255 || !e.matches(':focus-visible') ? 0 : (Math.max(x, y) + .05) / (Math.min(x, y) + .05)
+                        return ratio < 3 ? [(e.textContent.trim() || e.tagName) + ' ' + ratio.toFixed(2)] : []
+                    }) }"""), [])
+
+    def test_cards_hold_their_content_on_a_small_phone(self):
+        cut = self.show("/", 320).evaluate("""[...document.querySelectorAll('.cards > a')].filter(c => {
+            const art = c.querySelector('.art'), end = c.getBoundingClientRect().bottom
+            return art.getBoundingClientRect().bottom > end + 1 || [...art.children].some(e => e.getBoundingClientRect().bottom > art.getBoundingClientRect().bottom + 1 || e.scrollWidth > e.clientWidth || e.matches('div') && e.getBoundingClientRect().right > art.getBoundingClientRect().right + 1)
+                || c.firstElementChild.getBoundingClientRect().bottom > art.getBoundingClientRect().top }).map(c => c.querySelector('h3').textContent)""")
+        self.assertEqual(cut, [])
+
     def test_reduced_motion(self):
         page = self.show("/", reduced_motion="reduce")
         page.locator(".cards > a").first.hover()
@@ -185,6 +209,15 @@ class FourProjects(Browser):
                 self.assertAlmostEqual(height, 46 * sevenths / 7, 2)
                 self.assertAlmostEqual(y + height, 88 + 46, 2, "knitted from the bottom up")
 
+    def test_kurt_is_as_long_as_in_the_app(self):
+        for width in (375, 1920):
+            page = self.show("/projects/ankim/", width)
+            for days, body in {1: 34, 2: 49.1, 30: 115.32, 60: 150}.items():
+                with self.subTest(days=days, width=width):
+                    page.locator("#days").fill(str(days))
+                    sweater = page.locator('.kurt rect[fill="#E5383B"]').evaluate("e => e.width.baseVal.value")
+                    self.assertAlmostEqual(sweater, body - 6, 1)
+
     def test_kurt_slider_by_touch(self):
         page = self.show("/projects/ankim/", 375, has_touch=True, is_mobile=True)
         page.locator("#days").scroll_into_view_if_needed()
@@ -200,6 +233,8 @@ class FourProjects(Browser):
 
     def test_clocks(self):
         page = self.show("/")
+        if not page.locator("[data-zone]").count():
+            self.skipTest("Pocket Time Buddy is not on Home")
         for zone in ("America/New_York", "Europe/Berlin", "Asia/Tokyo"):
             with self.subTest(zone=zone):
                 before = datetime.now(ZoneInfo(zone)).strftime("%H:%M")
@@ -208,8 +243,9 @@ class FourProjects(Browser):
 
     def test_without_javascript(self):
         home = self.show("/", java_script_enabled=False)
-        self.assertEqual(re.findall(r"\d\d:\d\d", home.locator(".art.pocket-time-buddy").inner_text()),
-                         ["03:00", "09:00", "17:00"])
+        if home.locator("[data-zone]").count():
+            self.assertEqual(re.findall(r"\d\d:\d\d", home.locator(".art.pocket-time-buddy").inner_text()),
+                             ["03:00", "09:00", "17:00"])
         ankim = self.show("/projects/ankim/", java_script_enabled=False)
         self.assertTrue(ankim.locator(".kurt svg").is_visible())
         self.assertFalse(ankim.locator("#days").is_visible())

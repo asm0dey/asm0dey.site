@@ -3,6 +3,10 @@
   "extends": [
     "config:recommended"
   ],
+  "ignorePaths": [],
+  "pep723": {
+    "managerFilePatterns": ["/^tests/.+\\.py$/"]
+  },
   "customManagers": [
     {
       "customType": "regex",

@@ -8,7 +8,7 @@ You need [mise](https://mise.jdx.dev) and Docker. The tests also use uv and Chro
 
 - `mise run serve` builds the site and shows it at <http://localhost:4000>
 - `mise run test` builds it and checks the pages, in Chromium too
-- `mise run test-growth` checks, in a temporary copy, that adding a fifth project works
+- `mise run test-growth` checks, in a temporary copy, that adding a project works
 
 ## Add a project
 
@@ -32,6 +32,8 @@ facts:                     # three work best
 ---
 ```
 
+Put text that contains `: ` or ` #` in quotes, or the page comes out empty.
+
 For its own picture in shared links, add a 1200×630 `assets/og/<name>.jpg`. Without one, the Home picture is used.
 
 ## Change the four on Home
@@ -41,7 +43,9 @@ Home and the big blocks on the Projects page show projects with `featured: true`
 - `tagline`: a few words for its card; HTML allowed
 - `_includes/art/<name>.html`: the little picture on its card, styled as `.art.<name>` in `assets/site.css`
 - `image`: a 1280×720 picture in `assets/img` for its block
-- `theme` (optional): its own look in `assets/site.css`, used instead of `colour`
+- `theme` (optional): its own look in `assets/site.css`, used instead of `colour`, which still marks the project in "More projects"
+
+Then retake `assets/og/projects.jpg` and `assets/og/home.jpg`, the pictures in shared links.
 
 ## Credits
 

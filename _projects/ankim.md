@@ -3,6 +3,7 @@ name: Ankim
 order: 1
 featured: true
 theme: ank
+colour: "#A9D8FF"
 tagline: Learn words, grow a dachshund
 pitch: Flashcards for learning a language, four minutes at a time. Study today and Kurt the dachshund grows a little longer.
 platform: Android

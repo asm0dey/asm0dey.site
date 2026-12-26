@@ -17,7 +17,7 @@ depends = ["build"]
 run = "python3 -I tests/static_test.py && uv run tests/browser_test.py"
 
 [tasks.test-growth]
-description = "Check that adding a fifth project works, in a temporary copy"
+description = "Check that adding a project works, in a temporary copy"
 run = '''
 SRC=$(mktemp -d); export SRC; trap 'rm -rf -- "$SRC"' EXIT
 cp -r _config.yml CNAME image.jpg _includes _layouts _projects assets index.html projects "$SRC/"

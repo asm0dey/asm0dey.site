@@ -3,6 +3,7 @@ name: Pocket Time Buddy
 order: 4
 featured: true
 theme: ptb
+colour: "#142030"
 tagline: A meeting time for every city
 pitch: Find a meeting time that works in every city at once.
 lead: 9:00 in Berlin is 3:00 in New York. Line up everyone’s hours and drag one band to pick the slot.

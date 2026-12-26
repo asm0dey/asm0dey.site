@@ -3,6 +3,7 @@ name: Inkline
 order: 2
 featured: true
 theme: ink
+colour: "#4B43E0"
 tagline: Markdown, formatted as you write
 pitch: A Markdown editor that shows your text formatted while you write it. No browser inside.
 platform: Linux, Windows, Mac
