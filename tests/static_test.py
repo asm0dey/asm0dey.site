@@ -54,6 +54,13 @@ def page(address):
     return Page(SITE / address.strip("/") / "index.html")
 
 
+def jpeg_size(path):
+    data, at = path.read_bytes(), 2
+    while data[at + 1] not in (0xC0, 0xC2):
+        at += 2 + int.from_bytes(data[at + 2:at + 4])
+    return int.from_bytes(data[at + 7:at + 9]), int.from_bytes(data[at + 5:at + 7])
+
+
 def clean(text):
     return " ".join(text.split())
 
@@ -143,6 +150,22 @@ class Built(unittest.TestCase):
                 self.assertNotIn("autoplay", video)
                 self.assertEqual(video["preload"], "none")
                 self.assertTrue(video["poster"] and video["aria-label"])
+
+    def test_shared_links(self):
+        seen = set()
+        for p in pages():
+            with self.subTest(page=p.path):
+                meta = {e[1].get("property") or e[1].get("name"): e[1].get("content") for e in p.all("meta")}
+                title = clean(p.all("title")[0][2])
+                self.assertTrue(title and meta["description"])
+                self.assertEqual((meta["og:title"], meta["og:description"]), (title, meta["description"]))
+                address = "/" + str(p.path.parent.relative_to(SITE)).strip(".") + "/"
+                self.assertEqual(meta["og:url"], "https://asm0dey.site" + address.replace("//", "/"))
+                self.assertTrue(meta["og:image"].startswith("https://asm0dey.site/assets/og/"))
+                image = SITE / urlsplit(meta["og:image"]).path.lstrip("/")
+                self.assertEqual(jpeg_size(image), (1200, 630))
+                seen |= {title, meta["description"]}
+        self.assertEqual(len(seen), 2 * len(pages()), "titles and descriptions must differ")
 
     def test_standard_colour_contrast(self):
         def light(channel):

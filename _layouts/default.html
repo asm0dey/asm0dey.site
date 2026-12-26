@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{% if page.collection == "projects" %}{{ page.name | escape }} – {% elsif page.title %}{{ page.title | escape }} – {% endif %}{{ site.title }}</title>
+{% capture title %}{% if page.collection == "projects" %}{{ page.name | escape }} – {% elsif page.title %}{{ page.title | escape }} – {% endif %}{{ site.title }}{% endcapture %}{% assign description = page.description | default: page.pitch | escape %}{% capture picture %}/assets/og/{{ page.slug | default: page.title | default: "home" | downcase }}.jpg{% endcapture %}{% assign found = site.static_files | where: "path", picture %}{% if found.size == 0 %}{% assign picture = "/assets/og/home.jpg" %}{% endif %}<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<meta property="og:image" content="{{ site.url }}{{ picture }}">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/img/me.webp">
 <link rel="stylesheet" href="/assets/site.css">
 </head>

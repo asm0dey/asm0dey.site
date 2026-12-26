@@ -1,10 +1,11 @@
 ---
+description: Developer advocate at BellSoft. I write Kotlin, speak at conferences and make apps I want to use myself.
 ---
 {% assign projects = site.projects | sort: "order" %}{% assign featured = projects | where: "featured", true %}<main class="home">
 <header class="who">
   <img class="me" src="/assets/img/me.webp" alt="" width="480" height="480">
   <h1 class="xl">Pasha Finkelshteyn</h1>
-  <p class="lead">Developer advocate at BellSoft. I write Kotlin, speak at conferences and make apps I want to use myself.</p>
+  <p class="lead">{{ page.description }}</p>
 </header>
 <div class="ct">
   <nav class="soc" aria-label="Social">
