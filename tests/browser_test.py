@@ -75,6 +75,19 @@ class Browser(unittest.TestCase):
                     page.set_viewport_size({"width": width, "height": 800})
                     self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), width)
 
+    def test_rows_stay_on_one_line_on_phones(self):
+        rows = {320: [".menu > a", ".grow > *"],
+                375: [".menu > a", ".grow > *", ".soc > a", ".art.pocket-time-buddy b"]}
+        for address in PAGES:
+            page = self.show(address)
+            for width, selectors in rows.items():
+                page.set_viewport_size({"width": width, "height": 800})
+                for selector in selectors:
+                    with self.subTest(page=address, width=width, row=selector):
+                        middles = page.locator(selector).evaluate_all(
+                            "all => all.map(e => { const r = e.getBoundingClientRect(); return r.y + r.height / 2 })")
+                        self.assertLess(max(middles, default=0) - min(middles, default=0), 4)
+
     def test_long_name_wraps_on_a_small_phone(self):
         for address in ["/", "/projects/", "/projects/calit/"]:
             page = self.show(address, 320)
