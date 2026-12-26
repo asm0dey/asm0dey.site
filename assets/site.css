@@ -130,6 +130,11 @@ video{width:100%;aspect-ratio:16/9;border-radius:14px;box-shadow:0 0 0 1px color
   .more a{grid-template-columns:18px minmax(0,1fr) auto}
   .more a span{grid-column:2/-1;grid-row:2;font-size:17px;line-height:1.35}
 }
+@media(min-width:960px){
+  .beside{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center}
+  .beside .xl{font-size:clamp(48px,5.4vw,68px)}
+  .beside .media{margin-block:clamp(28px,4vw,48px)}
+}
 @media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){
   .menu{gap:0;padding-inline:4px;font-size:16px}

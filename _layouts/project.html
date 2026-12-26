@@ -2,14 +2,16 @@
 layout: default
 ---
 {% assign projects = site.projects | sort: "order" %}{% assign next = projects | first %}{% assign found = false %}{% for p in projects %}{% if found %}{% assign next = p %}{% break %}{% endif %}{% if p.url == page.url %}{% assign found = true %}{% endif %}{% endfor %}<main>
-<header class="wrap intro">
+<div class="wrap top{% if page.video %} beside{% endif %}">
+<header class="intro">
   <h1 class="xl">{{ page.name | escape }}</h1>
   <p class="lead">{% if page.lead %}{{ page.lead }}{% else %}{{ page.pitch | escape }}{% endif %}</p>
   <a class="btn" href="{{ page.button.url | escape }}">{{ page.button.text | escape }}</a>
   {% if page.repo %}<div class="links source"><a href="https://github.com/asm0dey/{{ page.repo }}">Source on GitHub</a></div>{% endif %}
 </header>
-{% if page.video %}<div class="wrap media"><video controls preload="none" poster="/assets/img/{{ page.video.poster }}" src="/assets/video/{{ page.video.file }}" aria-label="{{ page.video.label | escape }}"></video></div>
-{% endif %}{% if page.kurt %}<div class="wrap grow" hidden><label for="days">Study for</label><input id="days" type="range" min="1" max="60" value="30"><output id="n" for="days"></output></div>
+{% if page.video %}<div class="media"><video controls preload="none" poster="/assets/img/{{ page.video.poster }}" src="/assets/video/{{ page.video.file }}" aria-label="{{ page.video.label | escape }}"></video></div>
+{% endif %}</div>
+{% if page.kurt %}<div class="wrap grow" hidden><label for="days">Study for</label><input id="days" type="range" min="1" max="60" value="30"><output id="n" for="days"></output></div>
 <div class="kurt big" data-kurt>{% include kurt.svg %}</div>
 {% endif %}<div class="wrap facts">{% for fact in page.facts %}
   <div><h2>{{ fact.title | escape }}</h2><p>{{ fact.text | escape }}</p></div>{% endfor %}

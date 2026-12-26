@@ -176,6 +176,17 @@ class FourProjects(Browser):
     def sweater(self, page):
         return page.locator('.kurt rect[fill="#E5383B"]').evaluate("e => e.getBoundingClientRect().width")
 
+    def test_whole_video_is_on_the_first_desktop_screen(self):
+        for width, height in ((1024, 700), (1280, 720), (1920, 900)):
+            for slug in VIDEOS:
+                with self.subTest(slug=slug, width=width):
+                    page = self.show(f"/projects/{slug}/", width)
+                    page.set_viewport_size({"width": width, "height": height})
+                    box = page.locator("video").bounding_box()
+                    self.assertLessEqual(box["y"] + box["height"], height)
+                    self.assertGreater(box["width"], width * .4 if width < 1300 else 550)
+                    page.close()
+
     def test_kurt_slider(self):
         page = self.show("/projects/ankim/")
         slider, days = page.locator("#days"), page.locator("#n")
