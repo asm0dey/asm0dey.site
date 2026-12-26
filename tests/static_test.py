@@ -138,7 +138,7 @@ class Built(unittest.TestCase):
     def test_not_published(self):
         for name in ("docs", "tests", "README.md", "mise.toml", "config.json", "renovate.json"):
             self.assertFalse((SITE / name).exists(), name)
-        for name in ("CNAME", "image.jpg"):
+        for name in ("CNAME", "image.jpg", "keybase.txt"):
             self.assertTrue((SITE / name).exists(), name)
 
     def test_project_page(self):

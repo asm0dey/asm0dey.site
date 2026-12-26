@@ -20,7 +20,7 @@ run = "python3 -I tests/static_test.py && uv run tests/browser_test.py"
 description = "Check that adding a project works, in a temporary copy"
 run = '''
 SRC=$(mktemp -d); export SRC; trap 'rm -rf -- "$SRC"' EXIT
-cp -r _config.yml CNAME image.jpg _includes _layouts _projects assets index.html projects "$SRC/"
+cp -r _config.yml CNAME image.jpg keybase.txt _includes _layouts _projects assets index.html projects "$SRC/"
 cp tests/fixtures/plain.md "$SRC/_projects/"
 mise run build && python3 -I tests/static_test.py && uv run tests/browser_test.py
 '''
