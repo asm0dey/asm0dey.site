@@ -28,6 +28,7 @@ facts:                     # three work best
     text: One or two sentences.
 # Optional:
 # video: {file: kinglet.mp4, poster: kinglet.webp, label: Kinglet in 20 seconds}   # assets/video, assets/img
+# image: kinglet.webp      # 1280×720, assets/img; gives it a big block on the Projects page instead of a line in "More projects"
 # lead: A longer opening for the project's own page; HTML allowed
 ---
 ```
@@ -38,7 +39,7 @@ For its own picture in shared links, add a 1200×630 `assets/og/<name>.jpg`. Wit
 
 ## Change the four on Home
 
-Home and the big blocks on the Projects page show projects with `featured: true`. Keep it at four. A featured project also needs:
+Home shows the projects with `featured: true`, and they always get a big block on the Projects page. Keep it at four. A featured project also needs:
 
 - `tagline`: a few words for its card; HTML allowed
 - `_includes/art/<name>.html`: the little picture on its card, styled as `.art.<name>` in `assets/site.css`

@@ -39,7 +39,7 @@ Pages setup that this repo already uses, so it needs no workflow and no local in
 | Address | Content |
 |---|---|
 | `/` | Photo, name and short bio; then social icons and contact buttons; then "My projects" with four compact cards |
-| `/projects/` | A colour block per featured project, then a "More projects" list, shown only when there are others |
+| `/projects/` | A colour block per project that is featured or has an `image`, then a "More projects" list, shown only when there are others |
 | `/projects/<name>/` | Name, pitch, main button, source link, video or Kurt, three facts, link to the next project |
 
 Every page has the same menu bar at the top: Home, Projects, Talks, Talk to me. It marks the current page, fits on one

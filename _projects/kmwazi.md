@@ -8,6 +8,7 @@ platform: Android
 button: {text: Get it for Android, url: "https://github.com/asm0dey/kmwazi/releases/latest"}
 repo: kmwazi
 video: {file: kmwazi.mp4, poster: kmwazi.webp, label: Kmwazi in 24 seconds}
+image: kmwazi.webp
 facts:
   - title: Three ways to decide
     text: Pick one person, give everyone a place in the order, or make groups of 2 to 10.

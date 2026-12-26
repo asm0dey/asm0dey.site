@@ -2,9 +2,9 @@
 title: Projects
 description: Apps I made because I wanted to use them myself.
 ---
-{% assign projects = site.projects | sort: "order" %}{% assign featured = projects | where: "featured", true %}<main>
+{% assign projects = site.projects | sort: "order" %}<main>
 <header class="wrap intro"><h1 class="xl">Projects</h1></header>
-{% for p in featured %}<section class="{{ p.theme | default: 'std' }}"{% unless p.theme %} style="--c:{{ p.colour }}"{% endunless %}>
+{% for p in projects %}{% if p.featured or p.image %}<section class="{{ p.theme | default: 'std' }}"{% unless p.theme %} style="--c:{{ p.colour }}"{% endunless %}>
   <div class="wrap row{% if p.kurt %} with-kurt{% endif %}">
     <div>
       <h2>{{ p.name | escape }}</h2>
@@ -15,10 +15,10 @@ description: Apps I made because I wanted to use them myself.
     {% elsif p.image %}<a href="{{ p.url }}" tabindex="-1" aria-hidden="true"><img src="/assets/img/{{ p.image }}" alt="" width="1280" height="720"{% if forloop.index > 2 %} loading="lazy"{% endif %}></a>{% endif %}
   </div>
 </section>
-{% endfor %}{% if projects.size > featured.size %}{% assign rest = projects | sort: "name" %}<section class="wrap more">
+{% endif %}{% endfor %}{% assign rest = projects | sort: "name" %}{% capture more %}{% for p in rest %}{% unless p.featured or p.image %}
+    <li><a href="{{ p.url }}" style="--c:{{ p.colour }}"><i></i><b>{{ p.name | escape }}</b><span>{{ p.pitch | escape }}</span><small>{{ p.platform | escape }}</small></a></li>{% endunless %}{% endfor %}{% endcapture %}{% if more contains "<li>" %}<section class="wrap more">
   <h2>More projects</h2>
-  <ul>{% for p in rest %}{% unless p.featured %}
-    <li><a href="{{ p.url }}" style="--c:{{ p.colour }}"><i></i><b>{{ p.name | escape }}</b><span>{{ p.pitch | escape }}</span><small>{{ p.platform | escape }}</small></a></li>{% endunless %}{% endfor %}
+  <ul>{{ more }}
   </ul>
 </section>
 {% endif %}</main>

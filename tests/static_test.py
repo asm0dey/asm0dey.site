@@ -21,7 +21,7 @@ def projects():
             match = re.search(pattern, text, re.M)
             return match and match[1].strip().strip('"')
         found.append({"slug": file.stem, "name": field(r"^name: (.+)"), "order": int(field(r"^order: (\d+)")),
-                      "featured": field(r"^featured: (true)"), "theme": field(r"^theme: (\w+)"),
+                      "featured": field(r"^featured: (true)"), "image": field(r"^image: (\S+)"), "theme": field(r"^theme: (\w+)"),
                       "colour": field(r'^colour: "(#[0-9A-Fa-f]{6})"'), "video": field(r"^(video):"),
                       "button": field(r'^button:.*url: "([^"]+)"'), "repo": field(r"^repo: (\S+)")})
     return sorted(found, key=lambda p: p["order"])
@@ -151,9 +151,9 @@ class Built(unittest.TestCase):
                 self.assertTrue(p.all("h2"), "no facts")
 
     def test_projects_page(self):
-        featured = [p["name"] for p in projects() if p["featured"]]
-        more = [] if len(featured) == len(projects()) else ["More projects"]
-        self.assertEqual([clean(e[2]) for e in page("/projects/").all("h2")], featured + more)
+        blocks = [p["name"] for p in projects() if p["featured"] or p["image"]]
+        more = [] if len(blocks) == len(projects()) else ["More projects"]
+        self.assertEqual([clean(e[2]) for e in page("/projects/").all("h2")], blocks + more)
 
     def test_next(self):
         slugs = [p["slug"] for p in projects()]
